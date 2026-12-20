@@ -75,7 +75,7 @@ ignav_search_round_trip <- function(
 
 ignav_search_fares <- function(..., client = ignav_client()) {
   dots <- ignav_collect_dots(...)
-  has_legs <- !is.null(dots$legs)
+  has_legs <- !is.null(dots[["legs"]])
   shorthand_fields <- c("origin", "destination", "departure_date", "return_date")
   has_shorthand <- any(shorthand_fields %in% names(dots))
 
@@ -95,10 +95,14 @@ ignav_search_fares <- function(..., client = ignav_client()) {
         call. = FALSE
       )
     }
-    dots$origin <- ignav_check_string(dots$origin, "origin")
-    dots$destination <- ignav_check_string(dots$destination, "destination")
+    dots[["origin"]] <- ignav_check_string(dots[["origin"]], "origin")
+    dots[["destination"]] <- ignav_check_string(
+      dots[["destination"]],
+      "destination"
+    )
   } else {
-    if (!is.list(dots$legs) || length(dots$legs) < 1L || length(dots$legs) > 4L) {
+    legs <- dots[["legs"]]
+    if (!is.list(legs) || length(legs) < 1L || length(legs) > 4L) {
       stop("`legs` must be a list of 1 to 4 leg objects.", call. = FALSE)
     }
   }
@@ -117,8 +121,8 @@ ignav_cheapest_dates <- function(
   origin <- ignav_check_string(origin, "origin")
   destination <- ignav_check_string(destination, "destination")
   if (!is.list(departure_date_range) ||
-      is.null(departure_date_range$start) ||
-      is.null(departure_date_range$end)) {
+      is.null(departure_date_range[["start"]]) ||
+      is.null(departure_date_range[["end"]])) {
     stop(
       "`departure_date_range` must be a list with `start` and `end` dates.",
       call. = FALSE
@@ -126,11 +130,11 @@ ignav_cheapest_dates <- function(
   }
   date_range <- list(
     start = ignav_format_date(
-      departure_date_range$start,
+      departure_date_range[["start"]],
       "departure_date_range$start"
     ),
     end = ignav_format_date(
-      departure_date_range$end,
+      departure_date_range[["end"]],
       "departure_date_range$end"
     )
   )

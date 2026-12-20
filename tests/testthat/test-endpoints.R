@@ -54,7 +54,14 @@ test_that("ignav_airports sends query params and X-Api-Key header", {
   res <- ignav_airports("London", limit = 5, client = client)
 
   expect_equal(captured$method, "GET")
-  expect_equal(captured$headers[["X-Api-Key"]], "test-key")
+  expect_equal(
+    httr2::req_get_headers(captured, redacted = "reveal")[["X-Api-Key"]],
+    "test-key"
+  )
+  expect_equal(
+    httr2::req_get_headers(captured, redacted = "redact")[["X-Api-Key"]],
+    "<REDACTED>"
+  )
   expect_match(captured$url, "^https://ignav\\.com/api/airports\\?")
   expect_match(captured$url, "q=London")
   expect_match(captured$url, "limit=5")
@@ -138,7 +145,10 @@ test_that("ignav_search_one_way serializes body and parses itinerary response", 
 
   expect_equal(captured$method, "POST")
   expect_equal(captured$url, "https://ignav.com/api/fares/one-way")
-  expect_equal(captured$headers[["X-Api-Key"]], "test-key")
+  expect_equal(
+    httr2::req_get_headers(captured, redacted = "reveal")[["X-Api-Key"]],
+    "test-key"
+  )
 
   raw_body <- read_req_body_text(captured)
   expect_match(raw_body, '"airlines_include":\\["UA"\\]')

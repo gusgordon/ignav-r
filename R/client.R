@@ -94,17 +94,23 @@ ignav_normalize_leg <- function(leg, index) {
       call. = FALSE
     )
   }
-  leg$origin <- ignav_check_string(leg$origin, sprintf("legs[[%d]]$origin", index))
-  leg$destination <- ignav_check_string(
-    leg$destination,
+  leg[["origin"]] <- ignav_check_string(
+    leg[["origin"]],
+    sprintf("legs[[%d]]$origin", index)
+  )
+  leg[["destination"]] <- ignav_check_string(
+    leg[["destination"]],
     sprintf("legs[[%d]]$destination", index)
   )
-  leg$departure_date <- ignav_format_date(
-    leg$departure_date,
+  leg[["departure_date"]] <- ignav_format_date(
+    leg[["departure_date"]],
     sprintf("legs[[%d]]$departure_date", index)
   )
-  if (is.list(leg$departure_time_range)) {
-    leg$departure_time_range <- Filter(Negate(is.null), leg$departure_time_range)
+  if (is.list(leg[["departure_time_range"]])) {
+    leg[["departure_time_range"]] <- Filter(
+      Negate(is.null),
+      leg[["departure_time_range"]]
+    )
   }
   leg
 }
@@ -112,33 +118,52 @@ ignav_normalize_leg <- function(leg, index) {
 ignav_normalize_body <- function(body) {
   body <- Filter(Negate(is.null), body)
 
-  if (!is.null(body$departure_date)) {
-    body$departure_date <- ignav_format_date(body$departure_date, "departure_date")
+  if (!is.null(body[["departure_date"]])) {
+    body[["departure_date"]] <- ignav_format_date(
+      body[["departure_date"]],
+      "departure_date"
+    )
   }
-  if (!is.null(body$return_date)) {
-    body$return_date <- ignav_format_date(body$return_date, "return_date")
+  if (!is.null(body[["return_date"]])) {
+    body[["return_date"]] <- ignav_format_date(
+      body[["return_date"]],
+      "return_date"
+    )
   }
-  if (!is.null(body$airlines_include)) {
-    body$airlines_include <- I(as.character(body$airlines_include))
+  if (!is.null(body[["airlines_include"]])) {
+    body[["airlines_include"]] <- I(as.character(body[["airlines_include"]]))
   }
-  if (!is.null(body$airlines_exclude)) {
-    body$airlines_exclude <- I(as.character(body$airlines_exclude))
+  if (!is.null(body[["airlines_exclude"]])) {
+    body[["airlines_exclude"]] <- I(as.character(body[["airlines_exclude"]]))
   }
-  if (is.list(body$departure_time_range)) {
-    body$departure_time_range <- Filter(Negate(is.null), body$departure_time_range)
+  if (is.list(body[["departure_time_range"]])) {
+    body[["departure_time_range"]] <- Filter(
+      Negate(is.null),
+      body[["departure_time_range"]]
+    )
   }
-  if (is.list(body$return_time_range)) {
-    body$return_time_range <- Filter(Negate(is.null), body$return_time_range)
+  if (is.list(body[["return_time_range"]])) {
+    body[["return_time_range"]] <- Filter(
+      Negate(is.null),
+      body[["return_time_range"]]
+    )
   }
-  if (!is.null(body$legs)) {
-    legs <- unname(body$legs)
-    body$legs <- lapply(seq_along(legs), function(i) ignav_normalize_leg(legs[[i]], i))
+  if (!is.null(body[["legs"]])) {
+    legs <- unname(body[["legs"]])
+    body[["legs"]] <- lapply(
+      seq_along(legs),
+      function(i) ignav_normalize_leg(legs[[i]], i)
+    )
   }
-  if (!is.null(body$outbound_flight_number)) {
-    body$outbound_flight_number <- as.character(body$outbound_flight_number)
+  if (!is.null(body[["outbound_flight_number"]])) {
+    body[["outbound_flight_number"]] <- as.character(
+      body[["outbound_flight_number"]]
+    )
   }
-  if (!is.null(body$inbound_flight_number)) {
-    body$inbound_flight_number <- as.character(body$inbound_flight_number)
+  if (!is.null(body[["inbound_flight_number"]])) {
+    body[["inbound_flight_number"]] <- as.character(
+      body[["inbound_flight_number"]]
+    )
   }
 
   body
@@ -161,22 +186,26 @@ ignav_error_body <- function(resp) {
     jsonlite::fromJSON(text, simplifyVector = FALSE),
     error = function(e) NULL
   )
-  if (!is.list(parsed) || !is.list(parsed$error)) {
+  if (!is.list(parsed) || !is.list(parsed[["error"]])) {
     return(NULL)
   }
-  err <- parsed$error
+  err <- parsed[["error"]]
   parts <- character()
-  if (is.character(err$code) && length(err$code) == 1L && nzchar(err$code)) {
-    parts <- c(parts, sprintf("Code: %s", err$code))
+  code <- err[["code"]]
+  type <- err[["type"]]
+  field <- err[["field"]]
+  message <- err[["message"]]
+  if (is.character(code) && length(code) == 1L && nzchar(code)) {
+    parts <- c(parts, sprintf("Code: %s", code))
   }
-  if (is.character(err$type) && length(err$type) == 1L && nzchar(err$type)) {
-    parts <- c(parts, sprintf("Type: %s", err$type))
+  if (is.character(type) && length(type) == 1L && nzchar(type)) {
+    parts <- c(parts, sprintf("Type: %s", type))
   }
-  if (is.character(err$field) && length(err$field) == 1L && nzchar(err$field)) {
-    parts <- c(parts, sprintf("Field: %s", err$field))
+  if (is.character(field) && length(field) == 1L && nzchar(field)) {
+    parts <- c(parts, sprintf("Field: %s", field))
   }
-  if (is.character(err$message) && length(err$message) == 1L && nzchar(err$message)) {
-    parts <- c(parts, err$message)
+  if (is.character(message) && length(message) == 1L && nzchar(message)) {
+    parts <- c(parts, message)
   }
   if (length(parts) == 0L) NULL else parts
 }
