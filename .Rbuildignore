@@ -1,0 +1,6 @@
+^\.github$
+^\.gitignore$
+^LICENSE\.md$
+^cran-comments\.md$
+^docs$
+^docs\.json$

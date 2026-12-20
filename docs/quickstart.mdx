@@ -1,0 +1,64 @@
+---
+title: Quickstart
+description: Install ignav, configure your API key, and run your first flight search in R.
+---
+
+# Quickstart
+
+## 1. Install `ignav`
+
+```r
+# install.packages("remotes")
+remotes::install_github("gusgordon/ignav-r")
+```
+
+## 2. Configure Your API Key
+
+Create an account at [ignav.com/signup](https://ignav.com/signup) and set `IGNAV_API_KEY`:
+
+```r
+Sys.setenv(IGNAV_API_KEY = "your-api-key")
+```
+
+Or create an explicit client:
+
+```r
+library(ignav)
+client <- ignav_client(api_key = "your-api-key")
+```
+
+## 3. Search Flights and Retrieve Booking Links
+
+```r
+library(ignav)
+
+# Find airports
+airports <- ignav_airports("San Francisco", limit = 5)
+
+# Compare cheapest departure dates
+calendar <- ignav_cheapest_dates(
+  origin = "SFO",
+  destination = "JFK",
+  departure_date_range = list(
+    start = Sys.Date() + 30,
+    end = Sys.Date() + 37
+  ),
+  stay_days = 7
+)
+
+# Search round-trip itineraries
+results <- ignav_search_round_trip(
+  origin = "SFO",
+  destination = "JFK",
+  departure_date = Sys.Date() + 30,
+  return_date = Sys.Date() + 37,
+  max_stops = 1,
+  cabin_class = "economy"
+)
+
+# Retrieve booking links for the first itinerary
+first_id <- results$itineraries[[1]]$ignav_id
+booking <- ignav_booking_links(ignav_id = first_id)
+```
+
+For full endpoint semantics and filter options, see the [Ignav API Reference](https://ignav.com/docs/api-reference).

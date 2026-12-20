@@ -1,0 +1,23 @@
+Package: ignav
+Title: Interface to the 'Ignav' Flight Prices and Booking Links API
+Version: 0.1.0
+Authors@R: person(
+    "Gus", "Gordon",
+    email = "gus@ignav.com",
+    role = c("aut", "cre")
+  )
+Description: Provides an 'httr2' interface to the 'Ignav' flight search API
+    (<https://ignav.com>), supporting airport IATA code lookups, one-way,
+    round-trip, multi-city, and open-jaw fare searches, 31-day cheapest-date
+    fare calendars, and direct booking link lookups.
+License: MIT + file LICENSE
+URL: https://ignav.com, https://github.com/gusgordon/ignav-r
+BugReports: https://github.com/gusgordon/ignav-r/issues
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    httr2,
+    jsonlite
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3

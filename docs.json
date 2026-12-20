@@ -1,0 +1,30 @@
+{
+  "$schema": "https://docs.page/schema.json",
+  "name": "ignav for R",
+  "description": "R client for the Ignav flight prices and booking links API.",
+  "theme": "#0F172A",
+  "sidebar": [
+    {
+      "group": "Getting Started",
+      "pages": [
+        {
+          "title": "Introduction",
+          "href": "/"
+        },
+        {
+          "title": "Quickstart",
+          "href": "/quickstart"
+        }
+      ]
+    },
+    {
+      "group": "Reference",
+      "pages": [
+        {
+          "title": "Functions",
+          "href": "/api-reference"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+---
+title: ignav R Package
+description: R client for the Ignav flight prices and booking links API.
+---
+
+# ignav for R
+
+`ignav` is a lightweight R client built on `httr2` for the [Ignav Flight Prices API](https://ignav.com). It supports airport IATA lookups, one-way, round-trip, open-jaw, and multi-city fare searches, 31-day cheapest-date calendars, and direct booking link lookups.
+
+## Features
+
+- **Airport Lookup (`ignav_airports`)**: Resolve cities, countries, airport names, or codes to 3-letter IATA airport codes.
+- **Fare Search (`ignav_search_one_way`, `ignav_search_round_trip`, `ignav_search_fares`)**: Query 1 to 4 chronological legs with passenger, cabin, stop, baggage, airline, time-range, and market filters.
+- **Cheapest-Date Calendars (`ignav_cheapest_dates`)**: Compare estimated fares across up to 31 departure dates in a single request.
+- **Booking Links (`ignav_booking_links`)**: Retrieve airline-direct (and optional third-party) booking URLs by `ignav_id` or manual flight details.
+- **Health Check (`ignav_health`)**: Public, unauthenticated API liveness check.
+
+## Links
+
+- [Ignav Homepage](https://ignav.com)
+- [Ignav Quickstart Guide](https://ignav.com/docs/quickstart)
+- [Ignav API Reference](https://ignav.com/docs/api-reference)
+- [GitHub Repository](https://github.com/gusgordon/ignav-r)

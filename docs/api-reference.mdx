@@ -1,0 +1,28 @@
+---
+title: Function Reference
+description: All exported functions in the ignav R package.
+---
+
+# Function Reference
+
+All functions return parsed R lists matching the [Ignav API Reference](https://ignav.com/docs/api-reference).
+
+## Client Configuration
+
+- `ignav_client(api_key = Sys.getenv("IGNAV_API_KEY"), base_url = "https://ignav.com", timeout = 30)` — Creates a reusable `ignav_client` object. Printing the object masks the API key.
+
+## Endpoints
+
+| Function | HTTP Endpoint | Description |
+| --- | --- | --- |
+| `ignav_health(base_url = "https://ignav.com", timeout = 30)` | `GET /api/health` | Public liveness check (no API key required). |
+| `ignav_airports(q, limit = NULL, client = ignav_client())` | `GET /api/airports` | Resolve airport IATA codes by query string. |
+| `ignav_search_one_way(origin, destination, departure_date, ..., client = ignav_client())` | `POST /api/fares/one-way` | Search one-way flights. |
+| `ignav_search_round_trip(origin, destination, departure_date, return_date, ..., client = ignav_client())` | `POST /api/fares/round-trip` | Search round-trip flights. |
+| `ignav_search_fares(..., client = ignav_client())` | `POST /api/fares/search` | Search 1 to 4 ordered legs (open-jaw, multi-city, or shorthand). |
+| `ignav_cheapest_dates(origin, destination, departure_date_range, ..., client = ignav_client())` | `POST /api/fares/cheapest-dates` | Compare estimated fares across up to 31 departure dates. |
+| `ignav_booking_links(ignav_id = NULL, ..., client = ignav_client())` | `POST /api/fares/booking-links` | Fetch booking URLs by `ignav_id` or manual flight details. |
+
+## Error Handling
+
+HTTP 4xx and 5xx responses raise informative R errors parsed from Ignav's JSON error envelope (`code`, `type`, `field`, and `message`). See [ignav.com/docs/quickstart](https://ignav.com/docs/quickstart) for error code handling guidance.
