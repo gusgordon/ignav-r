@@ -305,14 +305,24 @@ test_that("ignav_search_fares supports multi-leg and shorthand requests", {
   expect_error(ignav_search_fares("unnamed", client = client), "must be named")
 })
 
+mock_json_response <- function(body, status_code = 200L, url = "https://ignav.com") {
+  json <- as.character(jsonlite::toJSON(body, auto_unbox = TRUE, null = "null"))
+  httr2::response(
+    status_code = status_code,
+    url = url,
+    headers = list("Content-Type" = "application/json"),
+    body = charToRaw(json)
+  )
+}
+
 test_that("ignav_cheapest_dates serializes departure_date_range and parses statuses", {
   client <- ignav_client(api_key = "test-key")
   captured <- NULL
 
   httr2::local_mocked_responses(function(req) {
     captured <<- req
-    httr2::response_json(
-      status_code = 200L,
+    mock_json_response(
+      url = req$url,
       body = list(
         origin = "SFO",
         destination = "JFK",
